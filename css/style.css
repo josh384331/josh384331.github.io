@@ -1,0 +1,694 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+
+/* ------------------------------
+   GLOBAL SETTINGS
+------------------------------ */
+
+:root {
+    --bg: #101010;
+    --panel: #171717;
+
+    --text: #f1f0ed;
+    --muted: #a6a39e;
+
+    --accent: #b6a184;
+
+    --line: rgba(241, 240, 237, 0.16);
+
+    --page: min(1180px, calc(100% - 64px));
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ------------------------------
+   HEADER / NAVIGATION
+------------------------------ */
+
+.site-header {
+    height: 88px;
+    padding: 0 5vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: absolute;
+    z-index: 10;
+    inset: 0 0 auto;
+
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+}
+
+.brand {
+    width: 150px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+}
+
+.brand img {
+    object-fit: contain;
+    object-position: left center;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 42px);
+
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.main-nav a {
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.text-link:hover {
+    color: var(--accent);
+}
+
+.nav-contact {
+    border: 1px solid rgba(255,255,255,0.45);
+    padding: 12px 17px;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+
+/* ------------------------------
+   HERO
+------------------------------ */
+
+.hero {
+    min-height: 760px;
+    height: min(900px, 100vh);
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    background:
+        #282828
+        url("../images/hero/real-estate-hero.jpg")
+        center 48% / cover no-repeat;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.78) 0%,
+            rgba(0,0,0,0.42) 48%,
+            rgba(0,0,0,0.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,0.35),
+            transparent 45%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+
+    width: var(--page);
+    max-width: 1180px;
+
+    margin: 80px auto 0;
+}
+
+.eyebrow,
+.section-kicker {
+    color: var(--accent);
+
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-size: clamp(64px, 9vw, 126px);
+    line-height: 0.95;
+
+    letter-spacing: -0.065em;
+    font-weight: 300;
+
+    margin: 26px 0;
+}
+
+h1 em,
+h2 em {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+}
+
+.hero-copy {
+    max-width: 410px;
+
+    color: rgba(255,255,255,0.82);
+
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.text-link {
+    display: inline-flex;
+    gap: 24px;
+    align-items: center;
+
+    border-bottom: 1px solid var(--accent);
+
+    padding: 0 0 10px;
+    margin-top: 25px;
+
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+
+    transition: color 0.2s;
+}
+
+.hero-caption {
+    position: absolute;
+    right: 5vw;
+    bottom: 35px;
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 9px;
+    letter-spacing: 0.18em;
+}
+
+
+/* ------------------------------
+   SHARED SECTIONS
+------------------------------ */
+
+.section-wrap {
+    width: var(--page);
+    max-width: 1180px;
+
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.02;
+
+    letter-spacing: -0.055em;
+    font-weight: 300;
+
+    margin: 28px 0 0;
+}
+
+
+/* ------------------------------
+   REAL ESTATE INTRO
+------------------------------ */
+
+.intro {
+    padding-top: 125px;
+    padding-bottom: 130px;
+}
+
+.intro-grid,
+.section-heading,
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    gap: 8%;
+    align-items: end;
+}
+
+.intro-copy {
+    max-width: 470px;
+    padding-bottom: 6px;
+}
+
+.lead {
+    color: var(--text);
+
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.intro-copy p:not(.lead),
+.about-grid p:not(.lead) {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.feature-image {
+    height: min(650px, 58vw);
+
+    margin-top: 65px;
+
+    background: #292929;
+    overflow: hidden;
+}
+
+
+/* ------------------------------
+   SERVICES
+------------------------------ */
+
+.services {
+    padding: 105px 0 125px;
+
+    border-top: 1px solid var(--line);
+}
+
+.section-heading {
+    margin-bottom: 58px;
+}
+
+.section-heading > p {
+    color: var(--muted);
+
+    max-width: 390px;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin-bottom: 5px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 55px 28px;
+}
+
+.service-card {
+    display: block;
+}
+
+.service-photo {
+    height: clamp(230px, 30vw, 390px);
+
+    overflow: hidden;
+    background: #242424;
+}
+
+.service-photo img,
+.work-tile img {
+    transition: transform 0.7s cubic-bezier(.2,.7,.2,1);
+}
+
+.service-card:hover img,
+.work-tile:hover img {
+    transform: scale(1.035);
+}
+
+.service-meta {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--accent);
+
+    font-size: 9px;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+
+    margin-top: 19px;
+}
+
+.service-meta span:last-child {
+    color: var(--muted);
+}
+
+.service-card h3 {
+    font-size: 27px;
+    font-weight: 300;
+
+    margin: 12px 0 8px;
+}
+
+.service-card p {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin: 0;
+    max-width: 420px;
+}
+
+
+/* ------------------------------
+   SELECTED WORK
+------------------------------ */
+
+.selected-work {
+    padding: 105px 0 130px;
+
+    border-top: 1px solid var(--line);
+}
+
+.work-grid {
+    display: grid;
+
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-rows: 260px 260px;
+
+    gap: 18px;
+}
+
+.work-tile {
+    position: relative;
+    overflow: hidden;
+
+    background: #252525;
+}
+
+.work-tall {
+    grid-row: span 2;
+}
+
+.work-tile span {
+    position: absolute;
+
+    left: 18px;
+    bottom: 17px;
+
+    font-size: 9px;
+    letter-spacing: 0.16em;
+
+    text-shadow: 0 1px 8px #000;
+}
+
+.portfolio-link {
+    margin-top: 35px;
+}
+
+
+/* ------------------------------
+   ABOUT
+------------------------------ */
+
+.about {
+    border-top: 1px solid var(--line);
+
+    padding: 110px 0 130px;
+}
+
+.about-grid {
+    align-items: start;
+}
+
+.about-grid > div {
+    max-width: 470px;
+    padding-top: 18px;
+}
+
+.placeholder-reminder {
+    border-left: 1px solid var(--accent);
+    padding-left: 15px;
+
+    font-size: 12px !important;
+}
+
+
+/* ------------------------------
+   CONTACT
+------------------------------ */
+
+.contact {
+    background: #1a1a1a;
+
+    padding: 105px 0 115px;
+}
+
+.contact-inner h2 {
+    font-size: clamp(54px, 8vw, 100px);
+    margin-top: 30px;
+}
+
+.contact-inner > p {
+    color: var(--muted);
+
+    max-width: 420px;
+
+    line-height: 1.8;
+    font-size: 14px;
+
+    margin-top: 25px;
+}
+
+.contact-button {
+    display: inline-flex;
+    justify-content: space-between;
+
+    gap: 55px;
+
+    margin-top: 25px;
+    padding: 17px 20px;
+
+    background: var(--accent);
+    color: #111;
+
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+/* ------------------------------
+   FOOTER
+------------------------------ */
+
+.site-footer {
+    min-height: 100px;
+
+    padding: 25px 5vw;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.footer-brand {
+    color: var(--text);
+    letter-spacing: 0.2em;
+}
+
+
+/* ------------------------------
+   MOBILE LAYOUT
+------------------------------ */
+
+@media (max-width: 760px) {
+
+    :root {
+        --page: calc(100% - 40px);
+    }
+
+    .site-header {
+        height: 72px;
+        padding: 0 20px;
+    }
+
+    .brand {
+        width: 125px;
+        height: 48px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        border: 0;
+        background: none;
+
+        padding: 12px 0 12px 12px;
+        z-index: 12;
+    }
+
+    .menu-toggle span {
+        width: 25px;
+        height: 1px;
+        background: white;
+    }
+
+    .main-nav {
+        display: none;
+
+        position: absolute;
+
+        top: 71px;
+        left: 0;
+        right: 0;
+
+        background: #111;
+
+        padding: 25px 22px 30px;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .nav-contact {
+        padding: 10px 14px;
+    }
+
+    .hero {
+        min-height: 680px;
+        height: 88svh;
+    }
+
+    .hero-content {
+        margin-top: 70px;
+    }
+
+    .hero h1 {
+        font-size: clamp(60px, 16vw, 92px);
+    }
+
+    .hero-caption {
+        right: 20px;
+        bottom: 22px;
+        font-size: 8px;
+    }
+
+    .intro,
+    .services,
+    .selected-work,
+    .about {
+        padding-top: 78px;
+        padding-bottom: 85px;
+    }
+
+    .intro-grid,
+    .section-heading,
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    h2 {
+        font-size: clamp(43px, 12vw, 65px);
+    }
+
+    .intro-copy {
+        padding-top: 5px;
+    }
+
+    .feature-image {
+        height: 75vw;
+        margin-top: 38px;
+    }
+
+    .section-heading {
+        margin-bottom: 38px;
+    }
+
+    .section-heading > p {
+        margin-top: 0;
+    }
+
+    .service-grid {
+        gap: 38px 14px;
+    }
+
+    .service-photo {
+        height: 44vw;
+    }
+
+    .service-card h3 {
+        font-size: 21px;
+    }
+
+    .service-card p {
+        font-size: 12px;
+    }
+
+    .service-meta {
+        font-size: 8px;
+    }
+
+    .work-grid {
+        grid-template-rows: 48vw 38vw;
+        gap: 10px;
+    }
+
+    .about-grid > div {
+        padding-top: 0;
+    }
+
+    .contact {
+        padding: 80px 0 90px;
+    }
+
+    .site-footer {
+        flex-wrap: wrap;
+        padding: 25px 20px;
+        font-size: 9px;
+    }
+
+}
