@@ -77,9 +77,26 @@ img {
     align-items: center;
 }
 
-.brand img {
-    object-fit: contain;
-    object-position: left center;
+.brand {
+    width: auto;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    line-height: 1.2;
+}
+
+.brand-text small {
+    color: var(--accent);
+
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    font-weight: 400;
 }
 
 .main-nav {
